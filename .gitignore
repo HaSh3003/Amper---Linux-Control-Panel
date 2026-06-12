@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 assets/landing/
+/appimage
 dist/
 build/
 parts/
