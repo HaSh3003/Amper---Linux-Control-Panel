@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+APP="${SNAP}/opt/amper/app"
+LIB="${SNAP}/opt/amper/lib"
+
+export PYTHONPATH="${LIB}${PYTHONPATH:+:${PYTHONPATH}}"
+export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-xcb}"
+export QT_PLUGIN_PATH="${LIB}/PySide6/Qt/plugins"
+export QML2_IMPORT_PATH="${LIB}/PySide6/Qt/qml"
+
+if [ -d "${SNAP}/usr/lib/${SNAP_ARCH}-linux-gnu" ]; then
+  export LD_LIBRARY_PATH="${SNAP}/usr/lib/${SNAP_ARCH}-linux-gnu:${LD_LIBRARY_PATH}"
+fi
+export LD_LIBRARY_PATH="${SNAP}/usr/lib:${LIB}/PySide6/Qt/lib:${LD_LIBRARY_PATH}"
+
+exec "${SNAP}/usr/bin/python3" "${APP}/main.py" "$@"

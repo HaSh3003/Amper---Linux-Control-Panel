@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Amper Linux Control Panel
+Comment=Development environment controller for Linux
+Exec=python3 main.py
+Path=
+Icon=assets/icons/amper.png
+Categories=Development;System;
+Terminal=false
+StartupWMClass=amper

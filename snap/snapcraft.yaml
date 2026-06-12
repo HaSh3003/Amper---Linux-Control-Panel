@@ -1,0 +1,90 @@
+name: amper
+title: Amper
+version: "1.0.0"
+summary: Linux control panel for Apache, MySQL, PHP, and systemd services
+description: |
+  Amper is a desktop control panel for managing Linux development services.
+  Monitor ports, start and stop systemd units, open configs and logs, and
+  install or remove modules with your system package manager.
+
+  Classic confinement is required so Amper can run systemctl, polkit (pkexec),
+  and package managers against the host system.
+
+grade: stable
+confinement: classic
+base: core22
+license: MIT
+contact: https://github.com/HaSh3003/Amper/issues
+website: https://github.com/HaSh3003/Amper
+
+architectures:
+  - build-on: [amd64]
+  - build-on: [arm64]
+
+apps:
+  amper:
+    command: bin/amper-launch
+    environment:
+      DISABLE_WAYLAND: "1"
+
+parts:
+  amper:
+    plugin: nil
+    source: .
+    build-packages:
+      - python3-pip
+      - python3-setuptools
+      - python3-wheel
+      - python3-dev
+      - build-essential
+      - libxcb-cursor-dev
+      - libgl-dev
+      - libglib2.0-dev
+    stage-packages:
+      - python3
+      - python3-minimal
+      - libxcb-cursor0
+      - libxkbcommon0
+      - libgl1
+      - libglx0
+      - libegl1
+      - libglib2.0-0
+      - libdbus-1-3
+      - libfontconfig1
+      - libfreetype6
+      - libxcb1
+      - libx11-6
+      - libxcb-render0
+      - libxcb-shm0
+      - libxcb-icccm4
+      - libxcb-image0
+      - libxcb-keysyms1
+      - libxcb-randr0
+      - libxcb-xfixes0
+      - libxcb-xinerama0
+      - libxcb-xkb1
+      - libxext6
+      - libxrender1
+      - libxi6
+      - libxrandr2
+      - libxss1
+      - libxtst6
+      - libnss3
+      - libasound2
+      - libdrm2
+      - libgbm1
+      - libgtk-3-0
+      - libgdk-pixbuf2.0-0
+      - libcairo2
+      - libpango-1.0-0
+    override-build: |
+      set -eux
+      APP="$CRAFT_PART_INSTALL/opt/amper/app"
+      LIB="$CRAFT_PART_INSTALL/opt/amper/lib"
+      mkdir -p "$APP" "$LIB"
+      pip3 install --break-system-packages --no-cache-dir --target="$LIB" \
+        -r "$CRAFT_PART_SRC/requirements.txt"
+      cp "$CRAFT_PART_SRC"/*.py "$APP/"
+      cp -r "$CRAFT_PART_SRC/assets" "$CRAFT_PART_SRC/styles" "$APP/"
+      install -Dm755 "$CRAFT_PART_SRC/setup_permissions.sh" "$APP/setup_permissions.sh"
+      install -Dm755 "$CRAFT_PART_SRC/snap/local/amper-launch" "$CRAFT_PART_INSTALL/bin/amper-launch"

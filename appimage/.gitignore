@@ -1,0 +1,4 @@
+.build/
+*.AppImage
+linuxdeploy*.AppImage
+appimagetool*.AppImage

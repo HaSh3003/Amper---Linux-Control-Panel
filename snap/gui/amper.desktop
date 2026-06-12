@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Amper
+GenericName=Linux Control Panel
+Comment=Development environment controller for Linux
+Exec=amper %F
+Icon=amper
+Categories=Development;System;
+Keywords=apache;mysql;php;nginx;systemd;xampp;development;
+Terminal=false
+StartupWMClass=amper

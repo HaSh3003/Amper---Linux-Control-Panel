@@ -1,0 +1,17 @@
+env/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.git/
+.gitignore
+parts/
+prime/
+stage/
+squashfs-root/
+*.snap
+.cursor/
+agent-transcripts/
